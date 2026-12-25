@@ -22,7 +22,7 @@ public class DSAServiceImpl implements DSAService {
 
   @Autowired
   public DSAServiceImpl(ApiClient apiClient) {
-    log.info("-->> INITIALIZING ACCOUNT API");
+    log.info("-->> INITIALIZING DIRECT SERVICES API");
     directServicesApi = new DirectServicesApi(apiClient);
   }
 
@@ -43,7 +43,7 @@ public class DSAServiceImpl implements DSAService {
       DirectServiceResponseDetails directServiceResponse =
           directServicesApi.directServiceApi(directServiceRequest);
       Assertions.assertNotNull(directServiceResponse, "Missing object 'directServiceResponse' when calling servicesPost(Async)");
-      log.info("<-- DIRECT SERVICES TRANSACTION SUCCESSFULLY -->");
+      log.info("<-- DIRECT SERVICES TRANSACTION SUCCESSFUL -->");
       return directServiceResponse;
     } catch (ApiException e) {
       log.error("<<-- DIRECT SERVICES TRANSACTION FAILED -->>");
